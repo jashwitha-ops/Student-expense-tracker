@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Expense tracker</title>
+        <script src="script.js" defer></script>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+       <header>
+          <h1>SpendWise</h1> 
+          <p>Track your everyday spending</p>
+       </header>
+       <section>
+          <label for = "month"> Select Month </label>
+          <input type="month" id="month">
+       </section>
+       <section class="summary">
+          <div class="summary-card">
+            <h3>Monthly Budget</h3>
+            <input type="number" id="monthlyBudget" placeholder="Enter budget" required>
+            <button id="saveBudget">Set Budget</button>
+          </div>
+          <div class="summary-card">
+            <h3>Total spent</h3>
+            <p id="totalSpent">₹ 0</p>
+          </div>
+          <div class="summary-card">
+            <h3>Remaining Budget</h3>
+            <p id="remainingBudget">₹ 0</p>
+          </div>
+       </section>
+       <section class="expense-form">
+         <h2>Add new expense</h2>
+         <form id="expenseForm">
+           <div>
+              <label for="amount">Amount(₹)</label>
+            <input type="amount" id="amount" placeholder="Enter amount" required>
+           </div>
+           <div>
+            <label for="description">Description</label>
+            <input type="text" id="description" placeholder="e.g lunch at canteen" required>
+           </div> 
+           <div>
+              <label for="category">Select category</label>
+              <select id="category" required>
+                <option value="">Select category</option>
+                <option value="Food">Food</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Personal care">Personal Care</option>
+                <option value="Education">Education</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Hostel expenses">Hostel expenses</option>
+                <option value="Others">Others</option>
+              </select>
+           </div>
+           <div>
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+           </div>
+
+           <button type="submit">Save Expense</button>
+         </form>
+       </section>
+
+       <section class="expense-history">
+
+       <h2>Expense History</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="expenseList">
+            <!-- Expenses will be added here using JavaScript -->
+        </tbody>
+
+    </table>
+
+    <p id="emptyMessage">No expenses recorded for this month.</p>
+
+</section>
+    </body>
+</html>
